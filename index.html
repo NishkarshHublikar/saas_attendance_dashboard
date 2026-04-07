@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Obsidian | Attendance Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#b1c0d6",
+                    "primary": "#c4c7c9",
+                    "primary-fixed": "#e0e3e5",
+                    "surface-dim": "#060e20",
+                    "surface-variant": "#00225a",
+                    "error": "#ec7c8a",
+                    "on-primary-container": "#ced1d2",
+                    "on-error-container": "#ff97a3",
+                    "secondary-container": "#2e3c4e",
+                    "secondary": "#909fb4",
+                    "surface-container": "#05183c",
+                    "tertiary-container": "#7073ff",
+                    "secondary-fixed-dim": "#c6d6ec",
+                    "primary-container": "#444749",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "surface-container-high": "#031d4b",
+                    "primary-dim": "#b6b9bb",
+                    "on-primary": "#3d4142",
+                    "inverse-surface": "#faf8ff",
+                    "tertiary": "#9093ff",
+                    "on-secondary": "#122131",
+                    "error-dim": "#b95463",
+                    "on-surface-variant": "#91aaeb",
+                    "surface-bright": "#002867",
+                    "on-surface": "#dee5ff",
+                    "surface": "#060e20",
+                    "on-primary-fixed": "#3c4042",
+                    "surface-container-highest": "#00225a",
+                    "primary-fixed-dim": "#d2d5d7",
+                    "surface-tint": "#c4c7c9",
+                    "surface-container-low": "#06122d",
+                    "inverse-on-surface": "#4d556b",
+                    "tertiary-fixed": "#7073ff",
+                    "background": "#060e20",
+                    "on-tertiary-container": "#000000",
+                    "tertiary-dim": "#6063ee",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "outline-variant": "#2b4680",
+                    "on-tertiary": "#080079",
+                    "on-background": "#dee5ff",
+                    "outline": "#5b74b1",
+                    "error-container": "#7f2737",
+                    "on-tertiary-fixed": "#000000",
+                    "on-secondary-fixed-variant": "#4e5d6f",
+                    "on-primary-fixed-variant": "#595c5e",
+                    "secondary-fixed": "#d4e4fa",
+                    "inverse-primary": "#5c5f61",
+                    "on-secondary-fixed": "#324052",
+                    "on-error": "#490013",
+                    "secondary-dim": "#909fb4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-panel {
+            background: rgba(5, 24, 60, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-tertiary/30">
+<!-- Navigation Drawer (SideNav) -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col w-64 bg-[#060e20] p-6 z-50">
+    <div class="mb-10 flex items-center gap-3 px-2">
+        <div class="w-10 h-10 rounded-xl bg-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-surface-container-lowest" data-icon="architecture" style="font-variation-settings: 'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="text-xl font-bold tracking-tighter text-[#dee5ff]">The Obsidian</h1>
+            <p class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-medium">Dashboard Suite</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-2">
+        <a href="dashboard_home/code.html" class="flex items-center gap-4 p-3 bg-[#05183c] text-[#dee5ff] rounded-xl font-semibold transition-all scale-95 active:opacity-80">
+            <span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="text-sm tracking-wide">Dashboard</span>
+        </a>
+        <a href="attendance_log/code.html" class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200">
+            <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+            <span class="text-sm tracking-wide">Attendance Log</span>
+        </a>
+        <a href="users_management/code.html" class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200">
+            <span class="material-symbols-outlined" data-icon="group">group</span>
+            <span class="text-sm tracking-wide">Users</span>
+        </a>
+        <a href="analytics_dashboard/code.html" class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200">
+            <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+            <span class="text-sm tracking-wide">Analytics</span>
+        </a>
+        <a href="admin_review_panel/code.html" class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200">
+            <span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+            <span class="text-sm tracking-wide">Admin Review</span>
+        </a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+        <div class="flex items-center gap-3 px-2">
+            <img alt="Admin Avatar" class="w-10 h-10 rounded-full bg-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw72fb_ExL7P-cDZ8tZzVKzKF93FxYQWUr8CflHa879ljz3Qd_021dJHhS40NV7rGViz5kiyobn_p8g1SgETkEV_mQr8xpEiMc_2A1QU-a2dlF3jEriQJQbK6ZGLxubWGx7UAIMpA3NaLDAwgHMOOEIKnLsho3U3XYV5EvGh_2Ai6Mj5vzHIb6o2Wlp3pnk6Zn4t5K7bXf1aJqydyfxDCN7S24QnOQSAzxgH11_al99vfguYSbMBb3tREGnGlrlJESoLGBzmMFlekt"/>
+            <div class="overflow-hidden">
+                <p class="text-sm font-semibold truncate">The Obsidian</p>
+                <p class="text-[10px] text-on-surface-variant truncate">Admin Suite</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen relative flex flex-col">
+    <!-- TopAppBar -->
+    <header class="sticky top-0 z-40 flex items-center justify-between w-full px-8 py-6 bg-[#060e20]/80 backdrop-blur-xl">
+        <div class="flex items-center gap-4">
+            <button class="md:hidden p-2 text-on-surface hover:bg-white/5 rounded-full transition-all" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined" data-icon="menu">menu</span>
+            </button>
+            <h2 class="text-2xl font-bold tracking-tight text-on-surface">Dashboard Suite Hub</h2>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative group">
+                <button class="p-2 text-on-surface hover:bg-white/5 rounded-full transition-all">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full border-2 border-surface"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-8 space-y-12">
+        <!-- Welcome Section -->
+        <section class="max-w-4xl">
+            <div class="glass-panel p-8 rounded-2xl border-t border-white/5">
+                <h1 class="text-4xl font-bold tracking-tighter text-on-surface mb-3">Welcome to The Obsidian</h1>
+                <p class="text-on-surface-variant text-lg leading-relaxed">A unified attendance and analytics dashboard system built for enterprise efficiency. Navigate through all modules seamlessly from the sidebar.</p>
+            </div>
+        </section>
+
+        <!-- Quick Access Grid -->
+        <section>
+            <h2 class="text-xl font-semibold text-on-surface mb-6 tracking-wide">Quick Access</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dashboard Card -->
+                <a href="dashboard_home/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-tertiary/10 rounded-xl group-hover:bg-tertiary/20 transition-colors">
+                            <span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                        </div>
+                        <span class="text-xs font-bold text-tertiary">Main</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Dashboard Home</h3>
+                    <p class="text-sm text-on-surface-variant">Main dashboard with key metrics and overview of all systems.</p>
+                </a>
+
+                <!-- Attendance Log Card -->
+                <a href="attendance_log/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-secondary/10 rounded-xl group-hover:bg-secondary/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-xl" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                        </div>
+                        <span class="text-xs font-bold text-secondary">Tracking</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Attendance Log</h3>
+                    <p class="text-sm text-on-surface-variant">View and manage attendance records with detailed logs and reports.</p>
+                </a>
+
+                <!-- Users Management Card -->
+                <a href="users_management/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">group</span>
+                        </div>
+                        <span class="text-xs font-bold text-primary">Management</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Users</h3>
+                    <p class="text-sm text-on-surface-variant">Manage user accounts, roles, and permissions across the system.</p>
+                </a>
+
+                <!-- Analytics Card -->
+                <a href="analytics_dashboard/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-tertiary-container/10 rounded-xl group-hover:bg-tertiary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-tertiary-container text-xl" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                        </div>
+                        <span class="text-xs font-bold text-tertiary-container">Insights</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Analytics</h3>
+                    <p class="text-sm text-on-surface-variant">Advanced analytics with visualizations and trend analysis.</p>
+                </a>
+
+                <!-- Admin Review Card -->
+                <a href="admin_review_panel/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-error/10 rounded-xl group-hover:bg-error/20 transition-colors">
+                            <span class="material-symbols-outlined text-error text-xl" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+                        </div>
+                        <span class="text-xs font-bold text-error">Admin</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Admin Review</h3>
+                    <p class="text-sm text-on-surface-variant">Administrative controls and system-wide review dashboard.</p>
+                </a>
+
+                <!-- Architecture Card -->
+                <a href="the_obsidian_architecture_admin/code.html" class="group glass-panel p-6 rounded-2xl border-t border-white/5 hover:bg-[#05183c] transition-all duration-300 cursor-pointer">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-primary-container/10 rounded-xl group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+                        </div>
+                        <span class="text-xs font-bold text-primary-container">System</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-surface mb-2">Architecture</h3>
+                    <p class="text-sm text-on-surface-variant">System architecture and infrastructure administration.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- System Status Section -->
+        <section>
+            <h2 class="text-xl font-semibold text-on-surface mb-6 tracking-wide">System Status</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 rounded-2xl border-t border-white/5">
+                    <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Active Users</p>
+                    <h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">1,284</h3>
+                    <p class="text-xs text-tertiary mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">trending_up</span>+12%</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border-t border-white/5">
+                    <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Today's Attendance</p>
+                    <h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">92.5%</h3>
+                    <p class="text-xs text-secondary mt-2">Stable rate</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border-t border-white/5">
+                    <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Departments</p>
+                    <h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">24</h3>
+                    <p class="text-xs text-primary mt-2">All active</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border-t border-white/5">
+                    <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-2">System Health</p>
+                    <h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">99.9%</h3>
+                    <p class="text-xs text-tertiary mt-2">Operational</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Mobile Menu Container -->
+<div class="fixed inset-0 bg-black/60 z-40 hidden md:hidden" id="nav-overlay" onclick="toggleSidebar()"></div>
+
+<script>
+function toggleSidebar() {
+    const sidebar = document.querySelector('aside');
+    const overlay = document.getElementById('nav-overlay');
+    sidebar.classList.toggle('hidden');
+    overlay.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>

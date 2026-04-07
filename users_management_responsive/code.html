@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Obsidian | Users Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-container": "#b1c0d6",
+                        "primary": "#c4c7c9",
+                        "primary-fixed": "#e0e3e5",
+                        "surface-dim": "#060e20",
+                        "surface-variant": "#00225a",
+                        "error": "#ec7c8a",
+                        "on-primary-container": "#ced1d2",
+                        "on-error-container": "#ff97a3",
+                        "secondary-container": "#2e3c4e",
+                        "secondary": "#909fb4",
+                        "surface-container": "#05183c",
+                        "tertiary-container": "#7073ff",
+                        "secondary-fixed-dim": "#c6d6ec",
+                        "primary-container": "#444749",
+                        "on-tertiary-fixed-variant": "#010028",
+                        "surface-container-high": "#031d4b",
+                        "primary-dim": "#b6b9bb",
+                        "on-primary": "#3d4142",
+                        "inverse-surface": "#faf8ff",
+                        "tertiary": "#9093ff",
+                        "on-secondary": "#122131",
+                        "error-dim": "#b95463",
+                        "on-surface-variant": "#91aaeb",
+                        "surface-bright": "#002867",
+                        "on-surface": "#dee5ff",
+                        "surface": "#060e20",
+                        "on-primary-fixed": "#3c4042",
+                        "surface-container-highest": "#00225a",
+                        "primary-fixed-dim": "#d2d5d7",
+                        "surface-tint": "#c4c7c9",
+                        "surface-container-low": "#06122d",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#7073ff",
+                        "background": "#060e20",
+                        "on-tertiary-container": "#000000",
+                        "tertiary-dim": "#6063ee",
+                        "tertiary-fixed-dim": "#6366f1",
+                        "outline-variant": "#2b4680",
+                        "on-tertiary": "#080079",
+                        "on-background": "#dee5ff",
+                        "outline": "#5b74b1",
+                        "error-container": "#7f2737",
+                        "on-tertiary-fixed": "#000000",
+                        "on-secondary-fixed-variant": "#4e5d6f",
+                        "on-primary-fixed-variant": "#595c5e",
+                        "secondary-fixed": "#d4e4fa",
+                        "inverse-primary": "#5c5f61",
+                        "on-secondary-fixed": "#324052",
+                        "on-error": "#490013",
+                        "secondary-dim": "#909fb4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(5, 24, 60, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #2b4680; border-radius: 10px; }
+        
+        /* Mobile Toggle State */
+        #mobile-nav-toggle:checked ~ aside { transform: translateX(0); }
+        #mobile-nav-toggle:checked ~ .main-overlay { opacity: 1; pointer-events: auto; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface custom-scrollbar overflow-x-hidden">
+<input class="hidden" id="mobile-nav-toggle" type="checkbox"/>
+<!-- Mobile Overlay -->
+<label class="main-overlay fixed inset-0 bg-black/60 z-40 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300" for="mobile-nav-toggle"></label>
+<!-- NavigationDrawer -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-6 bg-[#060e20] dark:bg-[#060e20] w-64 z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+<div class="flex flex-col mb-10">
+<div class="flex items-center justify-between lg:justify-start gap-3 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-primary/20">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional male architect in a studio setting with soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLj_lBS-eRUZjLCotWNkmrTtX5FQXHf07_0mJTvisTjw2la83EEh_WM4ygVtWZAYv8uctj10Zh-8qzH4-NZblBDe6ZSXZiYKwoytBA0D14tPmO_Jb__s3D37Elhd9B-7d3L-QVYMX4zc2ggm9lo41cBmadIfbRGyvaGOcBkcLOlQZ1WL4p6T6kbLDzYwWUpVG1C9bz4LgTHh2rsoYCyRzPwYqY9utTA897NhH1E1EMA_1NFfkYmPctpNLOSdI2RJUsuZ5DJ02Gqjy5"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold tracking-tighter text-[#dee5ff]">The Obsidian</span>
+<span class="text-[10px] uppercase tracking-[0.05em] text-on-surface-variant font-medium">Architecture Admin</span>
+</div>
+</div>
+<label class="lg:hidden p-2 text-on-surface-variant hover:text-on-surface" for="mobile-nav-toggle">
+<span class="material-symbols-outlined">close</span>
+</label>
+</div>
+</div>
+<nav class="space-y-2 flex-grow">
+<a class="flex items-center gap-4 px-4 py-3 text-[#91aaeb] hover:bg-[#06122d] rounded-xl transition-colors duration-200" href="../dashboard_home/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#91aaeb] hover:bg-[#06122d] rounded-xl transition-colors duration-200" href="../attendance_log/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-sm font-medium tracking-wide">Attendance</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-[#05183c] text-[#dee5ff] rounded-xl font-semibold transition-all scale-95 active:opacity-80" href="./code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-sm font-medium tracking-wide">Users</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#91aaeb] hover:bg-[#06122d] rounded-xl transition-colors duration-200" href="../analytics_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium tracking-wide">Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#91aaeb] hover:bg-[#06122d] rounded-xl transition-colors duration-200" href="../admin_review_panel/code.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-sm font-medium tracking-wide">Admin</span>
+</a>
+</nav>
+<div class="pt-6 mt-auto">
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col gap-3">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant">System Status</span>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#9093ff]"></div>
+<span class="text-xs text-on-surface">Secure Cloud Sync</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-4 lg:px-8 py-4 lg:py-6 bg-[#060e20]/80 backdrop-blur-xl dark:bg-[#060e20]/80 border-b border-outline-variant/10">
+<div class="flex items-center gap-3 lg:gap-4">
+<label class="lg:hidden p-2 -ml-2 text-on-surface-variant hover:bg-white/5 rounded-full" for="mobile-nav-toggle">
+<span class="material-symbols-outlined">menu</span>
+</label>
+<h1 class="text-lg lg:text-2xl font-bold tracking-tight text-on-surface truncate">Users Management</h1>
+</div>
+<div class="flex items-center gap-2 lg:gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined text-[#91aaeb] hover:bg-white/5 rounded-full p-2 transition-all cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-background"></span>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-3 lg:px-6 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold flex items-center gap-2 shadow-lg shadow-black/20 hover:opacity-90 transition-all active:scale-95 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+<span class="hidden sm:inline">Add New User</span>
+<span class="sm:hidden">Add</span>
+</button>
+</div>
+</header>
+<section class="px-4 lg:px-8 py-6 lg:py-8 flex flex-col gap-6 lg:gap-8">
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+<div class="bg-surface-container-low p-4 lg:p-6 rounded-2xl flex flex-col gap-2">
+<span class="text-on-surface-variant text-[10px] lg:text-xs uppercase tracking-widest font-semibold truncate">Total Users</span>
+<div class="flex items-end justify-between gap-1">
+<span class="text-xl lg:text-3xl font-bold text-on-surface">1,248</span>
+<span class="text-tertiary text-[9px] lg:text-xs font-medium whitespace-nowrap">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 lg:p-6 rounded-2xl flex flex-col gap-2">
+<span class="text-on-surface-variant text-[10px] lg:text-xs uppercase tracking-widest font-semibold truncate">Active Now</span>
+<div class="flex items-end justify-between gap-1">
+<span class="text-xl lg:text-3xl font-bold text-on-surface">842</span>
+<span class="text-primary text-[9px] lg:text-xs font-medium whitespace-nowrap">High</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 lg:p-6 rounded-2xl flex flex-col gap-2">
+<span class="text-on-surface-variant text-[10px] lg:text-xs uppercase tracking-widest font-semibold truncate">Departments</span>
+<div class="flex items-end justify-between gap-1">
+<span class="text-xl lg:text-3xl font-bold text-on-surface">12</span>
+<span class="text-on-surface-variant text-[9px] lg:text-xs font-medium whitespace-nowrap">Global</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 lg:p-6 rounded-2xl flex flex-col gap-2">
+<span class="text-on-surface-variant text-[10px] lg:text-xs uppercase tracking-widest font-semibold truncate">Security</span>
+<div class="flex items-end justify-between gap-1">
+<span class="text-xl lg:text-3xl font-bold text-on-surface">A+</span>
+<span class="text-tertiary text-[9px] lg:text-xs font-medium whitespace-nowrap">Secure</span>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+<div class="px-4 lg:px-6 py-4 border-b border-outline-variant/10 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-surface-container-high/30">
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface text-sm rounded-xl py-2 pl-10 pr-4 border-none focus:ring-1 focus:ring-primary/20 transition-all" placeholder="Search members..." type="text"/>
+</div>
+<div class="flex gap-2 w-full sm:w-auto justify-end">
+<button class="p-2 hover:bg-surface-container text-on-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 hover:bg-surface-container text-on-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[700px] lg:min-w-0">
+<thead>
+<tr class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant border-b border-outline-variant/5">
+<th class="px-4 lg:px-6 py-4 font-semibold">Member</th>
+<th class="px-4 lg:px-6 py-4 font-semibold">Department</th>
+<th class="px-4 lg:px-6 py-4 font-semibold">Access Level</th>
+<th class="px-4 lg:px-6 py-4 font-semibold">Status</th>
+<th class="px-4 lg:px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah Chen" class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl object-cover" data-alt="Portrait of a young woman with dark hair, professional headshot on neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASwBCvoZVgLRRgXMesADhpH6BmC1AED6epYeVRFmacq2_PfMoFoimUGck23buNzkLhcOohq9eZQpUh9DLZnOGvV40Idy2kbILmFWl0OrPgwOTsGVswMBxSmfs_-2cayJmHb2RXIFVYrdPpyUHlifW9D5L-xG5fpagWwjm2sUOqRy2OuN8VX1Ej3Kw6-iXH1o49FYNyh9FrKTg73V6I9n-56Xe_F5klG7hMZzhmaksxuFK0YFPyk_lJIclc07y42fO8fR5wGdryGbbY"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Sarah Chen</span>
+<span class="text-[11px] lg:text-xs text-on-surface-variant truncate max-w-[120px] lg:max-w-none">sarah.c@obsidian.arc</span>
+</div>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[11px] lg:text-xs font-medium text-on-surface">Structural Engineering</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[9px] lg:text-[10px] px-2 py-0.5 lg:py-1 rounded bg-secondary-container/50 text-on-secondary-container uppercase tracking-wider font-bold">Admin</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[11px] lg:text-xs text-on-surface">Active</span>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4 text-right">
+<div class="flex justify-end gap-1 lg:gap-2 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 lg:p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 lg:p-2 hover:bg-error/10 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Marcus Wright" class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl object-cover" data-alt="Professional portrait of a male executive in dark attire, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNNSp2r4Fi2ewaGyG15ztAOfL5AL4HKfgnbpGmvaO9pIK4LCfUsMHDZOVygeO5VMDfeEp_EV0cBXIi54nXIcNCpWq_R55UTubzFm6CQukCzXyUWtPbaX1jhBbvU4HJKeEeV5kiEc5eVEDYKdafT4IuoB-tW0tfMpM-OhZyh87pKBrqCYp1yx1ogQboAHRZjdH__7ipmDHjVL1_FwERLFR7SjEBmihqCEMJgo6SjorwBNfe3DgTrhkdv_gvzKicnDNmpcvFBT8eKEEf"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Marcus Wright</span>
+<span class="text-[11px] lg:text-xs text-on-surface-variant truncate max-w-[120px] lg:max-w-none">m.wright@obsidian.arc</span>
+</div>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[11px] lg:text-xs font-medium text-on-surface">Lead Design</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[9px] lg:text-[10px] px-2 py-0.5 lg:py-1 rounded bg-surface-variant/50 text-on-surface-variant uppercase tracking-wider font-bold">Editor</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[11px] lg:text-xs text-on-surface">Active</span>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4 text-right">
+<div class="flex justify-end gap-1 lg:gap-2 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 lg:p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 lg:p-2 hover:bg-error/10 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Elena Rodriguez" class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl object-cover" data-alt="Smiling female professional with brown hair in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1FoXk2SdBEu9h2hmOkQ2Fp5J-6CcEVtd5sj6KEPErnrwlcyDmcxDOHNZh1wo81Vd6PFk6mzL7UAhqU8cPGVinYYpyfdKe-4v0JIhJy_qXYYq-TtFHKeUlwjxDtgc4_pZ3Zbb5R-udKAhezjKdphedR7aefvXX-nbMiQ5d3Dugp8Zl8Ix-5BZcE4rBXNvvaZhXj1ZPAT9R4uzZAQbowktHt0xHghnc47-QyZIDJidQfjmF6uiz2nuxDRYApSWlUGCx6XjtdOKtoMjR"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Elena Rodriguez</span>
+<span class="text-[11px] lg:text-xs text-on-surface-variant truncate max-w-[120px] lg:max-w-none">e.rod@obsidian.arc</span>
+</div>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[11px] lg:text-xs font-medium text-on-surface">Urban Planning</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<span class="text-[9px] lg:text-[10px] px-2 py-0.5 lg:py-1 rounded bg-surface-variant/50 text-on-surface-variant uppercase tracking-wider font-bold">Viewer</span>
+</td>
+<td class="px-4 lg:px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant/40"></span>
+<span class="text-[11px] lg:text-xs text-on-surface-variant">Inactive</span>
+</div>
+</td>
+<td class="px-4 lg:px-6 py-4 text-right">
+<div class="flex justify-end gap-1 lg:gap-2 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 lg:p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 lg:p-2 hover:bg-error/10 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-base lg:text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 lg:px-6 py-4 border-t border-outline-variant/10 flex justify-between items-center bg-surface-container-high/10">
+<span class="text-[10px] lg:text-xs text-on-surface-variant">Showing 3 of 1,248</span>
+<div class="flex gap-1">
+<button class="w-7 h-7 lg:w-8 lg:h-8 flex items-center justify-center rounded-lg bg-surface-container text-on-surface font-semibold text-[10px] lg:text-xs border border-outline-variant/20">1</button>
+<button class="w-7 h-7 lg:w-8 lg:h-8 flex items-center justify-center rounded-lg hover:bg-surface-container text-on-surface-variant text-[10px] lg:text-xs transition-colors">2</button>
+<button class="w-7 h-7 lg:w-8 lg:h-8 flex items-center justify-center rounded-lg hover:bg-surface-container text-on-surface-variant text-[10px] lg:text-xs transition-colors">3</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Modal Overlay (Add User) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:px-4">
+<div class="w-full h-full sm:h-auto sm:max-w-2xl bg-surface-container shadow-2xl sm:rounded-2xl overflow-hidden glass-panel border border-outline/10 flex flex-col">
+<div class="px-6 lg:px-8 py-4 lg:py-6 border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-high/30">
+<div class="flex flex-col">
+<h3 class="text-lg lg:text-xl font-bold text-on-surface tracking-tight">Add New Member</h3>
+<p class="text-[10px] lg:text-xs text-on-surface-variant">Register a new team member to the ecosystem.</p>
+</div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="close">close</span>
+</button>
+</div>
+<form class="p-6 lg:p-8 flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-8 overflow-y-auto custom-scrollbar flex-grow">
+<div class="col-span-1 space-y-5 lg:space-y-6">
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/30 transition-all placeholder:text-on-surface-variant/30" placeholder="e.g. Julianne Moore" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Work Email</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/30 transition-all placeholder:text-on-surface-variant/30" placeholder="name@obsidian.arc" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Department</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/30 transition-all appearance-none">
+<option>Structural Engineering</option>
+<option>Urban Planning</option>
+<option>Interior Design</option>
+<option>Administration</option>
+</select>
+</div>
+</div>
+<div class="col-span-1 space-y-4">
+<label class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Biometric Setup</label>
+<div class="aspect-square w-full max-w-[280px] mx-auto lg:max-w-none rounded-2xl bg-surface-container-lowest flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/30 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent opacity-60"></div>
+<span class="material-symbols-outlined text-3xl lg:text-4xl text-on-surface-variant mb-3 group-hover:scale-110 transition-transform" data-icon="face">face</span>
+<p class="text-[9px] lg:text-[10px] text-center px-6 text-on-surface-variant leading-relaxed">Position face within the frame for biometric capture</p>
+<button class="mt-4 px-4 py-2 bg-surface-container-high rounded-full text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-all z-10" type="button">Start Webcam</button>
+</div>
+</div>
+<div class="col-span-2 pt-6 mt-4 flex flex-col sm:flex-row justify-end gap-3 lg:gap-4 border-t border-outline-variant/10">
+<button class="order-2 sm:order-1 px-6 py-2.5 rounded-full text-xs lg:text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors" type="button">Cancel</button>
+<button class="order-1 sm:order-2 bg-gradient-to-br from-tertiary to-tertiary-dim text-white px-8 py-2.5 rounded-full text-xs lg:text-sm font-bold shadow-xl shadow-tertiary/10 hover:opacity-90 active:scale-95 transition-all" type="submit">Create Profile</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Toast Notifications Placeholder -->
+<div class="fixed bottom-6 right-6 lg:bottom-8 lg:right-8 z-[70] flex flex-col gap-4 max-w-[calc(100vw-3rem)]">
+<!-- Success Toast -->
+<div class="glass-panel bg-surface-bright/80 border border-tertiary/20 p-3 lg:p-4 rounded-2xl shadow-2xl flex items-center gap-3 lg:gap-4 animate-in slide-in-from-right-full">
+<div class="w-8 h-8 lg:w-10 lg:h-10 rounded-xl bg-tertiary/20 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-lg lg:text-2xl" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs lg:text-sm font-bold text-on-surface truncate">Action Successful</span>
+<span class="text-[10px] lg:text-xs text-on-surface-variant truncate">User profile updated.</span>
+</div>
+<button class="ml-2 lg:ml-4 p-1 hover:bg-white/10 rounded-lg flex-shrink-0">
+<span class="material-symbols-outlined text-xs lg:text-sm" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</body></html>

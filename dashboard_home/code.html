@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#b1c0d6",
+                    "primary": "#c4c7c9",
+                    "primary-fixed": "#e0e3e5",
+                    "surface-dim": "#060e20",
+                    "surface-variant": "#00225a",
+                    "error": "#ec7c8a",
+                    "on-primary-container": "#ced1d2",
+                    "on-error-container": "#ff97a3",
+                    "secondary-container": "#2e3c4e",
+                    "secondary": "#909fb4",
+                    "surface-container": "#05183c",
+                    "tertiary-container": "#7073ff",
+                    "secondary-fixed-dim": "#c6d6ec",
+                    "primary-container": "#444749",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "surface-container-high": "#031d4b",
+                    "primary-dim": "#b6b9bb",
+                    "on-primary": "#3d4142",
+                    "inverse-surface": "#faf8ff",
+                    "tertiary": "#9093ff",
+                    "on-secondary": "#122131",
+                    "error-dim": "#b95463",
+                    "on-surface-variant": "#91aaeb",
+                    "surface-bright": "#002867",
+                    "on-surface": "#dee5ff",
+                    "surface": "#060e20",
+                    "on-primary-fixed": "#3c4042",
+                    "surface-container-highest": "#00225a",
+                    "primary-fixed-dim": "#d2d5d7",
+                    "surface-tint": "#c4c7c9",
+                    "surface-container-low": "#06122d",
+                    "inverse-on-surface": "#4d556b",
+                    "tertiary-fixed": "#7073ff",
+                    "background": "#060e20",
+                    "on-tertiary-container": "#000000",
+                    "tertiary-dim": "#6063ee",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "outline-variant": "#2b4680",
+                    "on-tertiary": "#080079",
+                    "on-background": "#dee5ff",
+                    "outline": "#5b74b1",
+                    "error-container": "#7f2737",
+                    "on-tertiary-fixed": "#000000",
+                    "on-secondary-fixed-variant": "#4e5d6f",
+                    "on-primary-fixed-variant": "#595c5e",
+                    "secondary-fixed": "#d4e4fa",
+                    "inverse-primary": "#5c5f61",
+                    "on-secondary-fixed": "#324052",
+                    "on-error": "#490013",
+                    "secondary-dim": "#909fb4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-panel {
+            background: rgba(5, 24, 60, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-tertiary/30">
+<!-- Navigation Drawer (SideNav) -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col w-64 bg-[#060e20] p-6 z-50">
+<div class="mb-10 flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-container-lowest" data-icon="architecture" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#dee5ff]">The Obsidian</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-medium">Architecture Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-4 p-3 bg-[#05183c] text-[#dee5ff] rounded-xl font-semibold transition-all scale-95 active:opacity-80" href="./code.html">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200" href="../attendance_log/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-sm tracking-wide">Attendance</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200" href="../users_management/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-sm tracking-wide">Users</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200" href="../analytics_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm tracking-wide">Analytics</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#91aaeb] hover:bg-[#06122d] hover:text-[#dee5ff] rounded-xl transition-all duration-200" href="../admin_review_panel/code.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-sm tracking-wide">Admin</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10">
+<div class="flex items-center gap-3 px-2">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="close-up portrait of a professional male architect in a dark studio with subtle blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw72fb_ExL7P-cDZ8tZzVKzKF93FxYQWUr8CflHa879ljz3Qd_021dJHhS40NV7rGViz5kiyobn_p8g1SgETkEV_mQr8xpEiMc_2A1QU-a2dlF3jEriQJQbK6ZGLxubWGx7UAIMpA3NaLDAwgHMOOEIKnLsho3U3XYV5EvGh_2Ai6Mj5vzHIb6o2Wlp3pnk6Zn4t5K7bXf1aJqydyfxDCN7S24QnOQSAzxgH11_al99vfguYSbMBb3tREGnGlrlJESoLGBzmMFlekt"/>
+<div class="overflow-hidden">
+<p class="text-sm font-semibold truncate">The Obsidian</p>
+<p class="text-[10px] text-on-surface-variant truncate">Architecture Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen relative flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between w-full px-8 py-6 bg-[#060e20]/80 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-on-surface hover:bg-white/5 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Dashboard</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border-outline-variant/5">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant/50 w-48" placeholder="Search data..." type="text"/>
+</div>
+<div class="relative group">
+<button class="p-2 text-on-surface hover:bg-white/5 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-12">
+<!-- Key Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Metric 1 -->
+<div class="glass-panel p-6 rounded-2xl border-t border-white/5 shadow-2xl flex flex-col justify-between group hover:bg-[#05183c] transition-colors duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary/10 rounded-xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<span class="text-xs font-bold text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<div>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Total Users</p>
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter mt-1">1,284</h3>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="glass-panel p-6 rounded-2xl border-t border-white/5 shadow-2xl flex flex-col justify-between group hover:bg-[#05183c] transition-colors duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="percent" style="font-variation-settings: 'FILL' 1;">percent</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="horizontal_rule">horizontal_rule</span>
+                            Stable
+                        </span>
+</div>
+<div>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Today’s Attendance</p>
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter mt-1">94.2%</h3>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="glass-panel p-6 rounded-2xl border-t border-white/5 shadow-2xl flex flex-col justify-between group hover:bg-[#05183c] transition-colors duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="person_check" style="font-variation-settings: 'FILL' 1;">person_check</span>
+</div>
+<div class="h-1.5 w-16 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Present Today</p>
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter mt-1">1,120</h3>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="glass-panel p-6 rounded-2xl border-t border-white/5 shadow-2xl flex flex-col justify-between group hover:bg-[#05183c] transition-colors duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/10 rounded-xl">
+<span class="material-symbols-outlined text-error" data-icon="person_off" style="font-variation-settings: 'FILL' 1;">person_off</span>
+</div>
+<span class="text-xs font-bold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="priority_high">priority_high</span>
+                            -4%
+                        </span>
+</div>
+<div>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Absent Count</p>
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter mt-1">68</h3>
+</div>
+</div>
+</section>
+<!-- Main Charts Row -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Attendance Trend -->
+<div class="lg:col-span-2 glass-panel rounded-2xl p-8 border-t border-white/5 relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="text-lg font-bold">Attendance Trend</h4>
+<p class="text-sm text-on-surface-variant">Daily performance over the last 14 days</p>
+</div>
+<select class="bg-surface-container text-xs border-none rounded-lg focus:ring-1 focus:ring-tertiary px-3 py-2">
+<option>Last 14 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="h-64 flex items-end gap-2 px-4">
+<!-- Simulated Line Chart via Heights -->
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[60%] rounded-t-lg opacity-40"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[75%] rounded-t-lg opacity-50"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[65%] rounded-t-lg opacity-40"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[80%] rounded-t-lg opacity-60"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[95%] rounded-t-lg"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[85%] rounded-t-lg opacity-80"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[70%] rounded-t-lg opacity-50"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[60%] rounded-t-lg opacity-40"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[88%] rounded-t-lg opacity-90"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[92%] rounded-t-lg"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[78%] rounded-t-lg opacity-70"></div>
+<div class="flex-1 bg-gradient-to-t from-tertiary/20 to-tertiary h-[82%] rounded-t-lg opacity-80"></div>
+</div>
+<div class="flex justify-between mt-4 px-4 text-[10px] text-on-surface-variant font-medium">
+<span>OCT 1</span>
+<span>OCT 4</span>
+<span>OCT 8</span>
+<span>OCT 12</span>
+<span>TODAY</span>
+</div>
+</div>
+<!-- Department-wise -->
+<div class="glass-panel rounded-2xl p-8 border-t border-white/5">
+<h4 class="text-lg font-bold mb-6">Departments</h4>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Engineering</span>
+<span class="font-bold">98%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-tertiary rounded-full" style="width: 98%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Design</span>
+<span class="font-bold">92%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Marketing</span>
+<span class="font-bold">85%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Operations</span>
+<span class="font-bold">78%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-error-dim rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 text-xs font-bold text-on-surface uppercase tracking-widest border border-outline-variant/20 rounded-xl hover:bg-surface-container transition-all">
+                        View Detailed Stats
+                    </button>
+</div>
+</section>
+<!-- Bottom Row: Activity Feed & Pending Reviews -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Recent Logs -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<h4 class="text-xl font-bold tracking-tight">Recent Logs</h4>
+<button class="text-sm text-tertiary hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Log Item 1 -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<img alt="User" class="w-10 h-10 rounded-full" data-alt="headshot of a young professional woman with glasses and a friendly expression in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdcwv6CW3s5ATVApo9Hq_8zphXDkBcJbXBtgDQQbaHIk_XRMrpKomHV1Ga9cIwO66HAQlrT5cJq9pnbZxsnxnn9zPSOFJqGH3y9pwa5httC-sZPRHB-5fGyNV8zu1ctXGNgX4AGksWq5spqk3UlE3hWRSNADQqrATuXuT4iCJ03tMSQUgYpxKTA5H_rfu60POwCbNNveMY4j_LnEurUAAqh_xI-X3gnAuxcIGgRUmKOcNMP9sx387NbNi4GKEV3tXbKMESeh-Ds3IY"/>
+<div class="flex-1">
+<p class="text-sm font-semibold">Alice Weaver</p>
+<p class="text-xs text-on-surface-variant">Checked In • Engineering</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-medium">08:45 AM</p>
+<p class="text-[10px] text-primary">On Time</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<img alt="User" class="w-10 h-10 rounded-full" data-alt="headshot of a focused male designer with a creative aesthetic in a bright studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARiy69R7IblkgOjPJn0e_INzBa7zWR-x6tpuFRHf0P-IukbZBF-O63BD3VHwoDG-2dxw1Wh09-EHJy7_zetW3UgmfyCTgge8dz9N4bFMYLUT4r5YdP91HUmqgk2O-Z0nSvXTXqKTnV8vOgAT_FSYRuUUMv4twlmko9-xZXRt0HS3By7nnu4F44Lnb4UT5D2HfPnY91IKtOms-8OVA_LmvnduYtW3CxnjzEe6z1pZ-4COIu-sq8AX3VugijDbzb2uXKN9D8X1YCTbIk"/>
+<div class="flex-1">
+<p class="text-sm font-semibold">Julian Duarte</p>
+<p class="text-xs text-on-surface-variant">Checked In • Design</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-medium">09:12 AM</p>
+<p class="text-[10px] text-error">Late (12m)</p>
+</div>
+</div>
+<!-- Skeleton Loading State -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/30 animate-pulse">
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+<div class="flex-1 space-y-2">
+<div class="h-3 bg-surface-container-high rounded w-24"></div>
+<div class="h-2 bg-surface-container-high rounded w-32"></div>
+</div>
+<div class="space-y-2 text-right">
+<div class="h-3 bg-surface-container-high rounded w-12 ml-auto"></div>
+<div class="h-2 bg-surface-container-high rounded w-8 ml-auto"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pending Reviews -->
+<div class="space-y-6">
+<h4 class="text-xl font-bold tracking-tight">Pending Reviews</h4>
+<div class="grid grid-cols-1 gap-4">
+<!-- Review Card 1 -->
+<div class="glass-panel p-6 rounded-2xl border-t border-white/5 relative group">
+<div class="absolute top-6 right-6 flex gap-2">
+<button class="p-2 bg-error/10 text-error rounded-lg hover:bg-error/20 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</button>
+<button class="p-2 bg-tertiary/10 text-tertiary rounded-lg hover:bg-tertiary/20 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</button>
+</div>
+<div class="flex items-start gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-xl">
+                                    🤒
+                                </div>
+<div>
+<p class="text-sm font-bold">Sick Leave Request</p>
+<p class="text-xs text-on-surface-variant">Sarah Jenkins • Support</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4 italic">
+                                "Feeling unwell since last night. Requesting leave for today and tomorrow. Doctor's note attached."
+                            </p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Oct 14 - Oct 15</span>
+<button class="text-[10px] font-bold text-tertiary uppercase tracking-widest">View Attachment</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- FAB for Adding User/Log (Contextual) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-tertiary text-surface-container-lowest rounded-2xl shadow-2xl flex items-center justify-center group hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-on-surface text-surface py-1 px-3 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">New Attendance Log</span>
+</button>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full glass-panel border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-tertiary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">DASHBOARD</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[10px] font-bold">ATTENDANCE</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-bold">USERS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">SETTINGS</span>
+</a>
+</nav>
+</body></html>
